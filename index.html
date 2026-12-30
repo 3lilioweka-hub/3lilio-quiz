@@ -1,11 +1,9 @@
-```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>اختبار معمارية الحاسب | Computer Architecture Quiz</title>
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -15,66 +13,30 @@
           fontFamily: {
             arabic: ['Cairo', 'Inter', 'sans-serif'],
             english: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#eff6ff',
-              100: '#dbeafe',
-              500: '#3b82f6',
-              600: '#2563eb',
-              700: '#1d4ed8',
-            }
           }
         }
       }
     }
   </script>
-  <!-- Google Fonts: Cairo for Arabic, Inter for English -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Cairo', 'Inter', sans-serif;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-    .ltr-text {
-      direction: ltr;
-      text-align: left;
-      font-family: 'Inter', sans-serif;
-    }
-    /* Custom scrollbar for question grid */
-    .custom-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.4);
-      border-radius: 9999px;
-    }
-    .dark .custom-scroll::-webkit-scrollbar-thumb {
-      background: rgba(71, 85, 105, 0.7);
-    }
+    body { font-family: 'Cairo', 'Inter', sans-serif; }
+    .ltr-text { direction: ltr; text-align: left; font-family: 'Inter', sans-serif; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-in {
-      animation: fadeIn 0.3s ease-out forwards;
-    }
+    .animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
 
-  <!-- Top Navigation Header -->
   <header class="sticky top-0 z-30 backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/20">
-          <!-- CPU Icon SVG -->
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <rect x="4" y="4" width="16" height="16" rx="2" />
             <rect x="9" y="9" width="6" height="6" />
@@ -86,36 +48,24 @@
           <p class="text-xs text-slate-500 dark:text-slate-400 ltr-text">Computer Architecture • 65 MCQs</p>
         </div>
       </div>
-
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Theme Toggle Button -->
-        <button id="themeToggle" onclick="toggleTheme()" aria-label="تبديل المظهر"
-          class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
-          <!-- Sun icon (shown in dark mode) -->
-          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="5" />
-            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-          </svg>
-          <!-- Moon icon (shown in light mode) -->
-          <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
-          </svg>
-        </button>
-      </div>
+      <button id="themeToggle" onclick="toggleTheme()" aria-label="تبديل المظهر"
+        class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="5" />
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+        </svg>
+        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+        </svg>
+      </button>
     </div>
   </header>
 
-  <!-- Main Content Container -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-
-    <!-- ==================== HOME / SETUP SCREEN ==================== -->
     <section id="homeScreen" class="animate-fade-in space-y-6">
-      <!-- Hero Banner -->
-      <div class="rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-600 to-slate-900 p-6 sm:p-10 text-white shadow-xl shadow-blue-900/20 relative overflow-hidden">
-        <div class="absolute -left-10 -top-10 w-48 h-48 rounded-full bg-white/10 blur-2xl"></div>
-        <div class="absolute -right-10 -bottom-10 w-64 h-64 rounded-full bg-blue-400/20 blur-3xl"></div>
-        <div class="relative z-10 max-w-2xl space-y-3">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold">
+      <div class="rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-600 to-slate-900 p-6 sm:p-10 text-white shadow-xl shadow-blue-900/20">
+        <div class="max-w-2xl space-y-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
             المراجعة النهائية • Final Revision Sheet
           </span>
@@ -128,32 +78,25 @@
         </div>
       </div>
 
-      <!-- Mode / Filter Selection -->
       <div class="space-y-3">
         <h3 class="text-lg font-bold flex items-center gap-2">
           <span class="w-1.5 h-6 rounded-full bg-blue-600"></span>
           اختر قسم الاختبار
         </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5" id="modeCards">
-          <!-- Cards populated by JS -->
-        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5" id="modeCards"></div>
       </div>
 
-      <!-- Quiz Settings -->
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
         <h3 class="text-base font-bold text-slate-800 dark:text-slate-100">إعدادات الاختبار</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- Shuffle Toggle -->
-          <label class="flex items-center justify-between gap-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 cursor-pointer hover:border-blue-400 transition">
+          <label class="flex items-center justify-between gap-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 cursor-pointer">
             <div>
               <div class="font-semibold text-sm">خلط الأسئلة والإجابات</div>
               <div class="text-xs text-slate-500 dark:text-slate-400">ترتيب عشوائي للأسئلة والخيارات</div>
             </div>
             <input type="checkbox" id="shuffleToggle" class="w-5 h-5 accent-blue-600 rounded cursor-pointer" />
           </label>
-
-          <!-- Instant Feedback Toggle -->
-          <label class="flex items-center justify-between gap-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 cursor-pointer hover:border-blue-400 transition">
+          <label class="flex items-center justify-between gap-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 cursor-pointer">
             <div>
               <div class="font-semibold text-sm">تصحيح فوري أثناء الحل</div>
               <div class="text-xs text-slate-500 dark:text-slate-400">أغلق هذا الخيار لوضع الامتحان (تصحيح في النهاية)</div>
@@ -161,10 +104,9 @@
             <input type="checkbox" id="instantFeedbackToggle" checked class="w-5 h-5 accent-blue-600 rounded cursor-pointer" />
           </label>
         </div>
-
         <div class="pt-2">
           <button onclick="startQuiz()"
-            class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-blue-600/25 transition flex items-center justify-center gap-2">
+            class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow-lg shadow-blue-600/25 transition flex items-center justify-center gap-2">
             <span>ابدأ الاختبار</span>
             <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -174,32 +116,17 @@
       </div>
     </section>
 
-    <!-- ==================== QUIZ SCREEN ==================== -->
     <section id="quizScreen" class="hidden animate-fade-in space-y-5">
-      <!-- Top Stats Bar -->
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3 flex-wrap">
-          <button onclick="confirmExit()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">
-            ← الرئيسية
-          </button>
-          <span id="quizModeBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">
-            الكل
-          </span>
-          <span id="examModeBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">
-            تصحيح فوري
-          </span>
+          <button onclick="confirmExit()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">← الرئيسية</button>
+          <span id="quizModeBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">الكل</span>
+          <span id="examModeBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">تصحيح فوري</span>
         </div>
-
         <div class="flex items-center gap-4 text-sm font-semibold">
-          <!-- Timer -->
-          <div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg">
-            <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 6v6l4 2" />
-            </svg>
+          <div class="bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg">
             <span id="timerDisplay" class="ltr-text font-mono">00:00</span>
           </div>
-          <!-- Live Score -->
           <div id="liveScoreContainer" class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg">
             <span class="text-slate-500 dark:text-slate-400">النتيجة:</span>
             <span id="liveScore" class="text-emerald-600 dark:text-emerald-400 font-bold ltr-text">0/0</span>
@@ -207,7 +134,6 @@
         </div>
       </div>
 
-      <!-- Progress Bar -->
       <div class="space-y-1.5">
         <div class="flex justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
           <span id="questionCounterLabel">السؤال 1 من 65</span>
@@ -218,154 +144,94 @@
         </div>
       </div>
 
-      <!-- Question Layout Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-4 gap-5">
-        <!-- Main Question Card -->
         <div class="lg:col-span-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-8 shadow-sm flex flex-col justify-between min-h-[380px]">
           <div class="space-y-6">
             <div class="flex items-center justify-between gap-2">
-              <span id="questionTopicTag" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                Midterm • Q1
-              </span>
+              <span id="questionTopicTag" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Midterm • Q1</span>
               <span id="feedbackBadge" class="hidden px-3 py-1 rounded-full text-xs font-bold"></span>
             </div>
-
-            <!-- Question Text (Strictly LTR) -->
-            <h2 id="questionText" class="ltr-text text-lg sm:text-2xl font-bold text-slate-900 dark:text-white leading-relaxed">
-              Question text here...
-            </h2>
-
-            <!-- Options Container (Strictly LTR) -->
-            <div id="optionsContainer" class="space-y-3 ltr-text">
-              <!-- Options populated by JS -->
-            </div>
+            <h2 id="questionText" class="ltr-text text-lg sm:text-2xl font-bold leading-relaxed"></h2>
+            <div id="optionsContainer" class="space-y-3 ltr-text"></div>
           </div>
 
-          <!-- Navigation Buttons -->
           <div class="mt-8 pt-5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
-            <button id="prevBtn" onclick="prevQuestion()"
-              class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
-              → السؤال السابق
-            </button>
-
+            <button id="prevBtn" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold text-sm disabled:opacity-40">→ السؤال السابق</button>
             <div class="flex items-center gap-2">
-              <button id="finishEarlyBtn" onclick="finishQuiz()"
-                class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm transition">
-                إنهاء الاختبار
-              </button>
-              <button id="nextBtn" onclick="nextQuestion()"
-                class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-600/20 transition">
-                السؤال التالي ←
-              </button>
+              <button onclick="finishQuiz()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">إنهاء الاختبار</button>
+              <button id="nextBtn" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">السؤال التالي ←</button>
             </div>
           </div>
         </div>
 
-        <!-- Question Navigator Sidebar -->
         <aside class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col max-h-[460px]">
           <h3 class="text-sm font-bold mb-3 flex items-center justify-between">
             <span>خريطة الأسئلة</span>
             <span id="gridCountBadge" class="text-xs text-slate-500 dark:text-slate-400">65 سؤال</span>
           </h3>
-          <div id="questionGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 overflow-y-auto custom-scroll pr-1 pb-2">
-            <!-- Buttons populated by JS -->
-          </div>
-          <div class="mt-auto pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span> الحالي</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> صحيح</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> خطأ</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-500 inline-block"></span> تم الحل</span>
-          </div>
+          <div id="questionGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 overflow-y-auto pr-1 pb-2"></div>
         </aside>
       </div>
     </section>
 
-    <!-- ==================== RESULTS SCREEN ==================== -->
     <section id="resultsScreen" class="hidden animate-fade-in space-y-6">
-      <!-- Score Summary Card -->
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-sm text-center space-y-6">
-        <div id="resultIconWrapper" class="w-20 h-20 mx-auto rounded-full flex items-center justify-center text-4xl bg-blue-100 dark:bg-blue-900/30">
-          🎉
-        </div>
+        <div id="resultIconWrapper" class="w-20 h-20 mx-auto rounded-full flex items-center justify-center text-4xl bg-blue-100 dark:bg-blue-900/30">🎉</div>
         <div class="space-y-1">
           <h2 id="resultTitle" class="text-2xl sm:text-3xl font-extrabold">نتيجة الاختبار</h2>
-          <p id="resultSubtitle" class="text-slate-500 dark:text-slate-400 text-sm sm:text-base">أحسنت! إليك ملخص أدائك في الاختبار</p>
+          <p id="resultSubtitle" class="text-slate-500 dark:text-slate-400 text-sm sm:text-base"></p>
         </div>
-
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto">
-          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
-            <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">النسبة المئوية</div>
-            <div id="resPercentage" class="text-2xl font-extrabold text-blue-600 dark:text-blue-400 ltr-text">0%</div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+            <div class="text-xs text-slate-500 mb-1">النسبة المئوية</div>
+            <div id="resPercentage" class="text-2xl font-extrabold text-blue-600 ltr-text">0%</div>
           </div>
-          <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/50">
-            <div class="text-xs text-emerald-700 dark:text-emerald-400 mb-1">إجابات صحيحة</div>
-            <div id="resCorrect" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 ltr-text">0</div>
+          <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40">
+            <div class="text-xs text-emerald-700 mb-1">إجابات صحيحة</div>
+            <div id="resCorrect" class="text-2xl font-extrabold text-emerald-600 ltr-text">0</div>
           </div>
-          <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-800/50">
-            <div class="text-xs text-rose-700 dark:text-rose-400 mb-1">إجابات خاطئة / متروكة</div>
-            <div id="resWrong" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 ltr-text">0</div>
+          <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40">
+            <div class="text-xs text-rose-700 mb-1">خاطئة / متروكة</div>
+            <div id="resWrong" class="text-2xl font-extrabold text-rose-600 ltr-text">0</div>
           </div>
-          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
-            <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">الوقت المستغرق</div>
-            <div id="resTime" class="text-2xl font-extrabold text-slate-700 dark:text-slate-200 ltr-text font-mono">00:00</div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+            <div class="text-xs text-slate-500 mb-1">الوقت</div>
+            <div id="resTime" class="text-2xl font-extrabold ltr-text font-mono">00:00</div>
           </div>
         </div>
-
         <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <button onclick="retryQuiz()" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-lg shadow-blue-600/20 transition">
-            🔄 إعادة الاختبار
-          </button>
-          <button id="reviewWrongOnlyBtn" onclick="setReviewFilter('wrong')" class="px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-lg shadow-rose-600/20 transition">
-            مراجعة الإجابات الخاطئة فقط
-          </button>
-          <button onclick="goHome()" class="px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-sm transition">
-            العودة للرئيسية
-          </button>
+          <button onclick="retryQuiz()" class="px-6 py-3 rounded-xl bg-blue-600 text-white font-bold text-sm">🔄 إعادة الاختبار</button>
+          <button onclick="setReviewFilter('wrong')" class="px-6 py-3 rounded-xl bg-rose-600 text-white font-bold text-sm">مراجعة الخاطئة فقط</button>
+          <button onclick="goHome()" class="px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-bold text-sm">العودة للرئيسية</button>
         </div>
       </div>
 
-      <!-- Review Section -->
       <div class="space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h3 class="text-xl font-bold flex items-center gap-2">
-            <span class="w-1.5 h-6 rounded-full bg-indigo-600"></span>
-            مراجعة الإجابات
-          </h3>
+          <h3 class="text-xl font-bold">مراجعة الإجابات</h3>
           <div class="flex items-center gap-2 bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-bold">
-            <button id="filterAllBtn" onclick="setReviewFilter('all')" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white transition">الكل</button>
-            <button id="filterWrongBtn" onclick="setReviewFilter('wrong')" class="px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">الخاطئة فقط</button>
+            <button id="filterAllBtn" onclick="setReviewFilter('all')" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white">الكل</button>
+            <button id="filterWrongBtn" onclick="setReviewFilter('wrong')" class="px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">الخاطئة فقط</button>
           </div>
         </div>
-        <div id="reviewContainer" class="space-y-3.5">
-          <!-- Review items populated by JS -->
-        </div>
+        <div id="reviewContainer" class="space-y-3.5"></div>
       </div>
     </section>
-
   </main>
 
-  <!-- Exit Confirmation Modal (No native confirm/alert) -->
   <div id="exitModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-4 animate-fade-in">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-4">
       <h3 class="text-lg font-bold">تأكيد الخروج</h3>
-      <p class="text-sm text-slate-600 dark:text-slate-400">هل أنت متأكد من العودة للشاشة الرئيسية؟ سيتم فقدان تقدمك الحالي في هذا الاختبار.</p>
-      <div class="flex items-center justify-end gap-2 pt-2">
-        <button onclick="closeExitModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">إلغاء</button>
-        <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition">نعم، خروج</button>
+      <p class="text-sm text-slate-600 dark:text-slate-400">سيتم فقدان تقدمك الحالي في هذا الاختبار.</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeExitModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold">إلغاء</button>
+        <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-bold">نعم، خروج</button>
       </div>
     </div>
   </div>
 
-  <footer class="py-5 text-center text-xs text-slate-500 dark:text-slate-500 border-t border-slate-200/70 dark:border-slate-800/70">
-    Computer Architecture Revision Quiz • Tutorials 1–6 (Midterm), Week 11 & Week 12
-  </footer>
-
   <script>
-    // =========================================================================
-    // 1. ALL 65 EXACT MCQ QUESTIONS FROM THE REVISION SHEET
-    // =========================================================================
     const ALL_QUESTIONS = [
-      // Tutorials 1-6 (Midterm MCQs: 1-45)
       { id: 1, section: 'midterm', q: "What does computer architecture involve?", options: ["Logic", "Physical components", "Data storage", "Control"], ans: 0 },
       { id: 2, section: 'midterm', q: "What is one basic function a computer can perform?", options: ["Data processing", "Data encryption", "Data visualization", "Data analysis"], ans: 0 },
       { id: 3, section: 'midterm', q: "What is the purpose of the control unit?", options: ["Manage computer resources", "Store data", "Process data", "Communicate with peripherals"], ans: 0 },
@@ -411,8 +277,6 @@
       { id: 43, section: 'midterm', q: "Which bus triggers memory or I/O read/write operations?", options: ["Address bus", "Control bus", "Data bus", "Expansion bus"], ans: 1 },
       { id: 44, section: 'midterm', q: "Which signal means Memory Read Control?", options: ["MWTC", "IORC", "MRDC", "IOWC"], ans: 2 },
       { id: 45, section: 'midterm', q: "Which formula gives pipelined total time?", options: ["(k + n - 1) × Tp", "k × n × Tp × 2", "k + n + Tp", "n ÷ k"], ans: 0 },
-
-      // Week 11 (46-55)
       { id: 46, section: 'week11', q: "Year by year, how do computer system cost, performance, and capacity change?", options: ["Cost drops dramatically while performance and capacity rise dramatically", "Cost rises while capacity drops", "All three stay constant", "Performance drops while cost drops"], ans: 0 },
       { id: 47, section: 'week11', q: "What is required for a microprocessor's raw speed to achieve its potential?", options: ["Removing all cache", "A constant stream of work in the form of computer instructions", "Larger vacuum tubes", "Slower memory access"], ans: 1 },
       { id: 48, section: 'week11', q: "What happens during branch prediction?", options: ["The processor looks ahead and predicts which branches are likely to be processed next", "The processor clears main memory", "The processor stops fetching instructions", "The processor converts assembly code to a PDF"], ans: 0 },
@@ -423,8 +287,6 @@
       { id: 53, section: 'week11', q: "Making DRAM \"wider\" rather than \"deeper\" is a solution intended to:", options: ["Decrease bus bandwidth", "Increase the number of bits retrieved at one time", "Remove on-chip cache", "Slow down I/O devices"], ans: 1 },
       { id: 54, section: 'week11', q: "As clock speed and logic density increase, which two obstacles become more significant?", options: ["Software cost and screen size", "Power and RC delay", "Disk size and keyboard rate", "Opcode length and stack depth"], ans: 1 },
       { id: 55, section: 'week11', q: "The use of multiple processors on the same chip is referred to as:", options: ["Single-core", "Branch prediction", "Multicore (multiple cores)", "Speculative memory"], ans: 2 },
-
-      // Week 12 (56-65)
       { id: 56, section: 'week12', q: "What is an instruction set?", options: ["The complete collection of instructions understood by a CPU", "A list of peripheral devices", "Only the cache control signals", "A type of RAM chip"], ans: 0 },
       { id: 57, section: 'week12', q: "Which element of an instruction represents \"Do this\"?", options: ["Source operand reference", "Result operand reference", "Operation code (Op code)", "Next instruction reference"], ans: 2 },
       { id: 58, section: 'week12', q: "In the simple 16-bit instruction format from Week 12, how are the bits divided?", options: ["8 bits opcode, 8 bits operand", "4 bits opcode, 6 bits operand, 6 bits operand", "2 bits opcode, 7 bits operand, 7 bits operand", "6 bits opcode, 5 bits operand, 5 bits operand"], ans: 1 },
@@ -438,87 +300,51 @@
     ];
 
     const QUIZ_MODES = [
-      { id: 'all', title: 'الكل (65 سؤال)', sub: 'All Questions (1–65)', count: 65, badge: 'شامل' },
-      { id: 'midterm', title: 'Midterm (1–45)', sub: 'Tutorials 1–6', count: 45, badge: '45 سؤال' },
-      { id: 'week11', title: 'Week 11 (46–55)', sub: 'Performance Balance & Chips', count: 10, badge: '10 أسئلة' },
-      { id: 'week12', title: 'Week 12 (56–65)', sub: 'Instruction Sets & Addresses', count: 10, badge: '10 أسئلة' },
-      { id: 'random10', title: 'عشوائي سريع (10)', sub: 'Random 10 Questions', count: 10, badge: 'سريع' },
-      { id: 'random20', title: 'اختبار متوسط (20)', sub: 'Random 20 Questions', count: 20, badge: 'متوسط' },
+      { id: 'all', title: 'الكل (65 سؤال)', sub: 'All Questions (1–65)', badge: 'شامل' },
+      { id: 'midterm', title: 'Midterm (1–45)', sub: 'Tutorials 1–6', badge: '45 سؤال' },
+      { id: 'week11', title: 'Week 11 (46–55)', sub: 'Performance Balance & Chips', badge: '10 أسئلة' },
+      { id: 'week12', title: 'Week 12 (56–65)', sub: 'Instruction Sets & Addresses', badge: '10 أسئلة' },
+      { id: 'random10', title: 'عشوائي سريع (10)', sub: 'Random 10 Questions', badge: 'سريع' },
+      { id: 'random20', title: 'اختبار متوسط (20)', sub: 'Random 20 Questions', badge: 'متوسط' },
     ];
-
     const LETTERS = ['A', 'B', 'C', 'D'];
 
-    // =========================================================================
-    // 2. APPLICATION STATE
-    // =========================================================================
-    let selectedMode = 'all';
-    let quizQuestions = [];
-    let userAnswers = {}; // key: question index in quizQuestions, value: selected option index (0-3)
-    let currentIndex = 0;
-    let instantFeedback = true;
-    let timerInterval = null;
-    let elapsedSeconds = 0;
-    let reviewFilter = 'all';
+    let selectedMode = 'all', quizQuestions = [], userAnswers = {}, currentIndex = 0;
+    let instantFeedback = true, timerInterval = null, elapsedSeconds = 0, reviewFilter = 'all';
 
-    // =========================================================================
-    // 3. INITIALIZATION & THEME
-    // =========================================================================
     function init() {
       renderModeCards();
-      // Load saved theme preference if any
       try {
-        const savedTheme = localStorage.getItem('ca_quiz_theme');
-        if (savedTheme === 'light') {
+        if (localStorage.getItem('ca_quiz_theme') === 'light') {
           document.documentElement.classList.remove('dark');
-        } else {
-          document.documentElement.classList.add('dark');
         }
-      } catch (e) {
-        // Ignore storage errors in sandboxed frames
-      }
-    }
-
-    function toggleTheme() {
-      const html = document.documentElement;
-      const isDark = html.classList.toggle('dark');
-      try {
-        localStorage.setItem('ca_quiz_theme', isDark ? 'dark' : 'light');
       } catch (e) {}
     }
 
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('ca_quiz_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
     function renderModeCards() {
-      const container = document.getElementById('modeCards');
-      container.innerHTML = QUIZ_MODES.map(mode => {
-        const isSelected = mode.id === selectedMode;
+      document.getElementById('modeCards').innerHTML = QUIZ_MODES.map(mode => {
+        const active = mode.id === selectedMode;
         return `
-          <button onclick="selectMode('${mode.id}')"
-            class="text-right p-4 rounded-2xl border-2 transition-all flex flex-col justify-between gap-3 ${
-              isSelected
-                ? 'border-blue-600 bg-blue-50/70 dark:bg-blue-950/40 shadow-md shadow-blue-500/10'
-                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-400/60'
-            }">
+          <button onclick="selectMode('${mode.id}')" class="text-right p-4 rounded-2xl border-2 transition-all flex flex-col justify-between gap-3 ${
+            active ? 'border-blue-600 bg-blue-50/70 dark:bg-blue-950/40' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
+          }">
             <div class="flex items-start justify-between gap-2 w-full">
-              <div class="font-bold text-base text-slate-900 dark:text-white">${mode.title}</div>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${
-                isSelected
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
-              }">${mode.badge}</span>
+              <div class="font-bold text-base">${mode.title}</div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${active ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${mode.badge}</span>
             </div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 ltr-text w-full">${mode.sub}</div>
+            <div class="text-xs text-slate-500 ltr-text w-full">${mode.sub}</div>
           </button>
         `;
       }).join('');
     }
 
-    function selectMode(modeId) {
-      selectedMode = modeId;
-      renderModeCards();
-    }
+    function selectMode(id) { selectedMode = id; renderModeCards(); }
 
-    // =========================================================================
-    // 4. QUIZ GENERATION & CONTROLS
-    // =========================================================================
     function shuffleArray(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -530,43 +356,17 @@
 
     function prepareQuestions() {
       const shouldShuffle = document.getElementById('shuffleToggle').checked;
-      let pool = [];
+      let pool = selectedMode === 'all' ? ALL_QUESTIONS
+        : selectedMode === 'random10' ? shuffleArray(ALL_QUESTIONS).slice(0, 10)
+        : selectedMode === 'random20' ? shuffleArray(ALL_QUESTIONS).slice(0, 20)
+        : ALL_QUESTIONS.filter(q => q.section === selectedMode);
 
-      if (selectedMode === 'all') {
-        pool = ALL_QUESTIONS;
-      } else if (selectedMode === 'midterm') {
-        pool = ALL_QUESTIONS.filter(q => q.section === 'midterm');
-      } else if (selectedMode === 'week11') {
-        pool = ALL_QUESTIONS.filter(q => q.section === 'week11');
-      } else if (selectedMode === 'week12') {
-        pool = ALL_QUESTIONS.filter(q => q.section === 'week12');
-      } else if (selectedMode === 'random10') {
-        pool = shuffleArray(ALL_QUESTIONS).slice(0, 10);
-      } else if (selectedMode === 'random20') {
-        pool = shuffleArray(ALL_QUESTIONS).slice(0, 20);
-      }
-
-      // Clone and optionally shuffle options while tracking the correct answer index
       let prepared = pool.map(item => {
-        const optionObjects = item.options.map((text, idx) => ({
-          text,
-          isCorrect: idx === item.ans
-        }));
-        const finalOptions = shouldShuffle ? shuffleArray(optionObjects) : optionObjects;
-        const correctIdx = finalOptions.findIndex(o => o.isCorrect);
-        return {
-          id: item.id,
-          section: item.section,
-          q: item.q,
-          options: finalOptions.map(o => o.text),
-          ans: correctIdx
-        };
+        const opts = item.options.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+        const finalOpts = shouldShuffle ? shuffleArray(opts) : opts;
+        return { ...item, options: finalOpts.map(o => o.text), ans: finalOpts.findIndex(o => o.isCorrect) };
       });
-
-      if (shouldShuffle && !selectedMode.startsWith('random')) {
-        prepared = shuffleArray(prepared);
-      }
-
+      if (shouldShuffle && !selectedMode.startsWith('random')) prepared = shuffleArray(prepared);
       return prepared;
     }
 
@@ -577,241 +377,163 @@
       currentIndex = 0;
       elapsedSeconds = 0;
 
-      // Update badges
       const modeObj = QUIZ_MODES.find(m => m.id === selectedMode);
       document.getElementById('quizModeBadge').textContent = modeObj ? modeObj.title : 'الاختبار';
       const examBadge = document.getElementById('examModeBadge');
       const liveScoreContainer = document.getElementById('liveScoreContainer');
+      examBadge.textContent = instantFeedback ? 'تصحيح فوري' : 'وضع الامتحان';
+      liveScoreContainer.classList.toggle('hidden', !instantFeedback);
 
-      if (instantFeedback) {
-        examBadge.textContent = 'تصحيح فوري';
-        examBadge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300';
-        liveScoreContainer.classList.remove('hidden');
-      } else {
-        examBadge.textContent = 'وضع الامتحان';
-        examBadge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300';
-        liveScoreContainer.classList.add('hidden');
-      }
-
-      // Switch screens
       document.getElementById('homeScreen').classList.add('hidden');
       document.getElementById('resultsScreen').classList.add('hidden');
       document.getElementById('quizScreen').classList.remove('hidden');
 
-      startTimer();
+      clearInterval(timerInterval);
+      document.getElementById('timerDisplay').textContent = '00:00';
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        const m = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+        const s = String(elapsedSeconds % 60).padStart(2, '0');
+        document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+      }, 1000);
+
       renderQuestion();
       renderGrid();
       updateStats();
     }
 
-    function retryQuiz() {
-      startQuiz();
-    }
-
-    function startTimer() {
-      clearInterval(timerInterval);
-      document.getElementById('timerDisplay').textContent = '00:00';
-      timerInterval = setInterval(() => {
-        elapsedSeconds++;
-        document.getElementById('timerDisplay').textContent = formatTime(elapsedSeconds);
-      }, 1000);
-    }
-
-    function formatTime(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
-      return `${m}:${s}`;
-    }
-
-    function getSectionLabel(section) {
-      if (section === 'midterm') return 'Midterm (Tutorials 1–6)';
-      if (section === 'week11') return 'Week 11';
-      return 'Week 12';
-    }
+    function retryQuiz() { startQuiz(); }
 
     function renderQuestion() {
       const qObj = quizQuestions[currentIndex];
       const userChoice = userAnswers[currentIndex];
       const hasAnswered = userChoice !== undefined;
 
-      document.getElementById('questionTopicTag').textContent = `${getSectionLabel(qObj.section)} • Q${qObj.id}`;
+      document.getElementById('questionTopicTag').textContent = `${qObj.section.toUpperCase()} • Q${qObj.id}`;
       document.getElementById('questionText').textContent = qObj.q;
 
-      // Feedback badge
       const fbBadge = document.getElementById('feedbackBadge');
       if (instantFeedback && hasAnswered) {
         fbBadge.classList.remove('hidden');
-        if (userChoice === qObj.ans) {
-          fbBadge.textContent = '✓ إجابة صحيحة';
-          fbBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300';
-        } else {
-          fbBadge.textContent = '✗ إجابة خاطئة';
-          fbBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300';
-        }
+        fbBadge.textContent = userChoice === qObj.ans ? '✓ إجابة صحيحة' : '✗ إجابة خاطئة';
       } else {
         fbBadge.classList.add('hidden');
       }
 
-      // Render Options
-      const optsContainer = document.getElementById('optionsContainer');
-      optsContainer.innerHTML = qObj.options.map((optText, idx) => {
-        let btnClasses = 'border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/50 hover:border-blue-500 hover:bg-blue-50/40 dark:hover:bg-blue-950/30';
-        let letterClasses = 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-600';
-        let statusIcon = '';
-
+      document.getElementById('optionsContainer').innerHTML = qObj.options.map((optText, idx) => {
+        let cls = 'border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/50';
         if (instantFeedback && hasAnswered) {
-          if (idx === qObj.ans) {
-            btnClasses = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100';
-            letterClasses = 'bg-emerald-500 text-white border-emerald-500';
-            statusIcon = '<span class="ml-auto text-emerald-600 dark:text-emerald-400 font-bold text-lg">✓</span>';
-          } else if (idx === userChoice && idx !== qObj.ans) {
-            btnClasses = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-100';
-            letterClasses = 'bg-rose-500 text-white border-rose-500';
-            statusIcon = '<span class="ml-auto text-rose-600 dark:text-rose-400 font-bold text-lg">✗</span>';
-          } else {
-            btnClasses = 'border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/20 opacity-60';
-          }
+          if (idx === qObj.ans) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40';
+          else if (idx === userChoice) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40';
         } else if (!instantFeedback && userChoice === idx) {
-          btnClasses = 'border-blue-600 bg-blue-50 dark:bg-blue-950/50 text-blue-950 dark:text-blue-100 ring-1 ring-blue-500/30';
-          letterClasses = 'bg-blue-600 text-white border-blue-600';
+          cls = 'border-blue-600 bg-blue-50 dark:bg-blue-950/50';
         }
-
-        const isDisabled = instantFeedback && hasAnswered ? 'disabled' : '';
+        const disabled = instantFeedback && hasAnswered ? 'disabled' : '';
         return `
-          <button ${isDisabled} onclick="selectOption(${idx})"
-            class="w-full p-4 rounded-2xl border-2 text-left transition-all flex items-center gap-3.5 ${btnClasses} ${isDisabled ? 'cursor-default' : 'cursor-pointer active:scale-[0.995]'}">
-            <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold shrink-0 ${letterClasses}">
-              ${LETTERS[idx]}
-            </span>
-            <span class="text-sm sm:text-base font-medium leading-snug">${optText}</span>
-            ${statusIcon}
+          <button ${disabled} onclick="selectOption(${idx})" class="w-full p-4 rounded-2xl border-2 text-left flex items-center gap-3.5 ${cls}">
+            <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold bg-slate-200 dark:bg-slate-700">${LETTERS[idx]}</span>
+            <span class="text-sm sm:text-base font-medium">${optText}</span>
           </button>
         `;
       }).join('');
 
-      // Prev / Next buttons
       document.getElementById('prevBtn').disabled = currentIndex === 0;
-      const nextBtn = document.getElementById('nextBtn');
-      if (currentIndex === quizQuestions.length - 1) {
-        nextBtn.textContent = 'إنهاء وعرض النتيجة ✓';
-        nextBtn.className = 'px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition';
-      } else {
-        nextBtn.textContent = 'السؤال التالي ←';
-        nextBtn.className = 'px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-600/20 transition';
-      }
-
+      document.getElementById('nextBtn').textContent = currentIndex === quizQuestions.length - 1 ? 'إنهاء وعرض النتيجة ✓' : 'السؤال التالي ←';
       document.getElementById('questionCounterLabel').textContent = `السؤال ${currentIndex + 1} من ${quizQuestions.length}`;
-      const progressPct = ((currentIndex + 1) / quizQuestions.length) * 100;
-      document.getElementById('progressBar').style.width = `${progressPct}%`;
+      document.getElementById('progressBar').style.width = `${((currentIndex + 1) / quizQuestions.length) * 100}%`;
     }
 
     function selectOption(optIdx) {
       if (instantFeedback && userAnswers[currentIndex] !== undefined) return;
       userAnswers[currentIndex] = optIdx;
-      renderQuestion();
-      renderGrid();
-      updateStats();
+      renderQuestion(); renderGrid(); updateStats();
     }
 
-    function prevQuestion() {
-      if (currentIndex > 0) {
-        currentIndex--;
-        renderQuestion();
-        renderGrid();
-      }
-    }
-
-    function nextQuestion() {
-      if (currentIndex < quizQuestions.length - 1) {
-        currentIndex++;
-        renderQuestion();
-        renderGrid();
-      } else {
-        finishQuiz();
-      }
-    }
-
-    function jumpToQuestion(idx) {
-      currentIndex = idx;
-      renderQuestion();
-      renderGrid();
-    }
+    function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuestion(); renderGrid(); } }
+    function nextQuestion() { if (currentIndex < quizQuestions.length - 1) { currentIndex++; renderQuestion(); renderGrid(); } else finishQuiz(); }
+    function jumpToQuestion(idx) { currentIndex = idx; renderQuestion(); renderGrid(); }
 
     function renderGrid() {
-      const grid = document.getElementById('questionGrid');
       document.getElementById('gridCountBadge').textContent = `${quizQuestions.length} سؤال`;
-
-      grid.innerHTML = quizQuestions.map((qObj, idx) => {
-        const isCurrent = idx === currentIndex;
-        const userChoice = userAnswers[idx];
-        const hasAnswered = userChoice !== undefined;
-
-        let classes = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
-
-        if (isCurrent) {
-          classes = 'bg-blue-600 text-white ring-2 ring-blue-400/50 scale-105';
-        } else if (hasAnswered) {
-          if (instantFeedback) {
-            classes = userChoice === qObj.ans
-              ? 'bg-emerald-500 text-white'
-              : 'bg-rose-500 text-white';
-          } else {
-            classes = 'bg-indigo-500 text-white';
-          }
-        }
-
-        return `
-          <button onclick="jumpToQuestion(${idx})"
-            class="h-9 rounded-lg text-xs font-bold transition flex items-center justify-center ${classes}">
-            ${idx + 1}
-          </button>
-        `;
+      document.getElementById('questionGrid').innerHTML = quizQuestions.map((qObj, idx) => {
+        const u = userAnswers[idx];
+        let cls = 'bg-slate-100 dark:bg-slate-800';
+        if (idx === currentIndex) cls = 'bg-blue-600 text-white';
+        else if (u !== undefined) cls = instantFeedback ? (u === qObj.ans ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white') : 'bg-indigo-500 text-white';
+        return `<button onclick="jumpToQuestion(${idx})" class="h-9 rounded-lg text-xs font-bold ${cls}">${idx + 1}</button>`;
       }).join('');
     }
 
     function updateStats() {
-      const answeredKeys = Object.keys(userAnswers);
-      document.getElementById('answeredCounterLabel').textContent = `تم حل ${answeredKeys.length} من ${quizQuestions.length}`;
-
-      let correctCount = 0;
-      answeredKeys.forEach(idx => {
-        if (userAnswers[idx] === quizQuestions[idx].ans) correctCount++;
-      });
-      document.getElementById('liveScore').textContent = `${correctCount}/${answeredKeys.length}`;
+      const keys = Object.keys(userAnswers);
+      document.getElementById('answeredCounterLabel').textContent = `تم حل ${keys.length} من ${quizQuestions.length}`;
+      let correct = 0;
+      keys.forEach(k => { if (userAnswers[k] === quizQuestions[k].ans) correct++; });
+      document.getElementById('liveScore').textContent = `${correct}/${keys.length}`;
     }
 
-    // =========================================================================
-    // 5. RESULTS & REVIEW
-    // =========================================================================
     function finishQuiz() {
       clearInterval(timerInterval);
       let correct = 0;
-      quizQuestions.forEach((qObj, idx) => {
-        if (userAnswers[idx] === qObj.ans) correct++;
-      });
+      quizQuestions.forEach((q, i) => { if (userAnswers[i] === q.ans) correct++; });
       const total = quizQuestions.length;
-      const wrong = total - correct;
-      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const pct = total ? Math.round((correct / total) * 100) : 0;
 
       document.getElementById('resPercentage').textContent = `${pct}%`;
       document.getElementById('resCorrect').textContent = correct;
-      document.getElementById('resWrong').textContent = wrong;
-      document.getElementById('resTime').textContent = formatTime(elapsedSeconds);
+      document.getElementById('resWrong').textContent = total - correct;
+      const m = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+      const s = String(elapsedSeconds % 60).padStart(2, '0');
+      document.getElementById('resTime').textContent = `${m}:${s}`;
 
       const iconWrap = document.getElementById('resultIconWrapper');
       const title = document.getElementById('resultTitle');
       const subtitle = document.getElementById('resultSubtitle');
+      if (pct >= 85) { iconWrap.textContent = '🏆'; title.textContent = 'ممتاز جداً!'; subtitle.textContent = 'أداء رائع واستعداد ممتاز للامتحان.'; }
+      else if (pct >= 60) { iconWrap.textContent = '👍'; title.textContent = 'جيد جداً!'; subtitle.textContent = 'راجع الإجابات الخاطئة بالأسفل.'; }
+      else { iconWrap.textContent = '📚'; title.textContent = 'تحتاج مراجعة إضافية'; subtitle.textContent = 'أعد المحاولة بعد مراجعة الأسئلة.'; }
 
-      if (pct >= 85) {
-        iconWrap.textContent = '🏆';
-        iconWrap.className = 'w-20 h-20 mx-auto rounded-full flex items-center justify-center text-4xl bg-emerald-100 dark:bg-emerald-900/30';
-        title.textContent = 'ممتاز جداً! أداء رائع';
-        subtitle.textContent = 'أنت مستعد تماماً للامتحان، استمر على هذا المستوى.';
-      } else if (pct >= 60) {
-        iconWrap.textContent = '👍';
-        iconWrap.className = 'w-20 h-20 mx-auto rounded-full flex items-center justify-center text-4xl bg-blue-100 dark:bg-blue-900/30';
-        title.textContent = 'جيد جداً!';
-        subtitle.textContent = 'راجع الإجابات الخاطئة بالأسفل لتقفل الدرجة النهائية.';
-      } else {
-        iconWrap.textContent = '📚';
-        iconWra
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.remove('hidden');
+      setReviewFilter('all');
+    }
+
+    function setReviewFilter(filter) {
+      reviewFilter = filter;
+      document.getElementById('filterAllBtn').className = filter === 'all' ? 'px-3.5 py-1.5 rounded-lg bg-blue-600 text-white' : 'px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300';
+      document.getElementById('filterWrongBtn').className = filter === 'wrong' ? 'px-3.5 py-1.5 rounded-lg bg-blue-600 text-white' : 'px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300';
+      renderReview();
+    }
+
+    function renderReview() {
+      const items = quizQuestions
+        .map((q, i) => ({ q, i, u: userAnswers[i] }))
+        .filter(({ q, u }) => reviewFilter === 'all' || u !== q.ans);
+
+      document.getElementById('reviewContainer').innerHTML = items.length ? items.map(({ q, i, u }) => {
+        const isCorrect = u === q.ans;
+        return `
+          <div class="bg-white dark:bg-slate-900 border ${isCorrect ? 'border-emerald-500/40' : 'border-rose-500/40'} rounded-2xl p-5 space-y-2 ltr-text">
+            <div class="text-xs font-bold ${isCorrect ? 'text-emerald-500' : 'text-rose-500'}">Q${q.id} • ${isCorrect ? 'Correct' : 'Incorrect'}</div>
+            <div class="font-bold">${q.q}</div>
+            <div class="text-sm text-emerald-600 dark:text-emerald-400">Correct: ${LETTERS[q.ans]}. ${q.options[q.ans]}</div>
+            ${u !== undefined && !isCorrect ? `<div class="text-sm text-rose-600 dark:text-rose-400">Your answer: ${LETTERS[u]}. ${q.options[u]}</div>` : ''}
+          </div>
+        `;
+      }).join('') : '<div class="text-center py-8 text-slate-500">لا توجد إجابات خاطئة.</div>';
+    }
+
+    function confirmExit() { document.getElementById('exitModal').classList.remove('hidden'); }
+    function closeExitModal() { document.getElementById('exitModal').classList.add('hidden'); }
+    function goHome() {
+      clearInterval(timerInterval);
+      closeExitModal();
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('homeScreen').classList.remove('hidden');
+    }
+
+    init();
+  </script>
+</body>
+</html>
